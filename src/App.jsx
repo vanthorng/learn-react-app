@@ -1,121 +1,161 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+function PageHeader({ learnerName, currentBranch }) {
+  return (
+    <section className="hero-card">
+      <p className="eyebrow">{currentBranch}</p>
+      <h1>React Core Basics</h1>
+      <p className="intro">
+        Nice progress, {learnerName}. This branch teaches the React ideas you will use
+        every day: components, JSX, CSS, props, events, state, and a counter app.
+      </p>
+    </section>
+  )
+}
+
+function ConceptCard({ title, description, example }) {
+  return (
+    <article className="concept-card">
+      <h3>{title}</h3>
+      <p>{description}</p>
+      <code>{example}</code>
+    </article>
+  )
+}
+
+function PracticeButton() {
+  const [message, setMessage] = useState('Click the button to change this text.')
+
+  function handlePracticeClick() {
+    setMessage('Great job! You handled a button click with React.')
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
+    <section className="card practice-card">
+      <div>
+        <p className="eyebrow">Button Click</p>
+        <h2>Render Dynamic Text</h2>
+        <p>{message}</p>
+      </div>
+      <button type="button" onClick={handlePracticeClick}>
+        Practice click
+      </button>
+    </section>
+  )
+}
+
+function CounterApp() {
+  const [count, setCount] = useState(0)
+
+  function increaseCount() {
+    setCount(count + 1)
+  }
+
+  function decreaseCount() {
+    setCount(count - 1)
+  }
+
+  function resetCount() {
+    setCount(0)
+  }
+
+  return (
+    <section className="card counter-card">
+      <div>
+        <p className="eyebrow">useState</p>
+        <h2>Counter App</h2>
+        <p>
+          The number below is stored in React state. When state changes, React updates
+          the screen automatically.
+        </p>
+      </div>
+
+      <div className="counter-display" aria-live="polite">
+        {count}
+      </div>
+
+      <div className="button-group">
+        <button type="button" onClick={decreaseCount}>
+          - Decrease
+        </button>
+        <button type="button" onClick={resetCount}>
+          Reset
+        </button>
+        <button type="button" onClick={increaseCount}>
+          + Increase
+        </button>
+      </div>
+    </section>
+  )
+}
+
+function App() {
+  const learnerName = 'React Learner'
+  const currentBranch = 'Branch 03'
+
+  const coreBasics = [
+    {
+      title: 'Component',
+      description: 'A component is a reusable function that returns JSX.',
+      example: '<PageHeader />',
+    },
+    {
+      title: 'JSX',
+      description: 'JSX lets you write HTML-like markup inside JavaScript.',
+      example: '<h1>Hello React</h1>',
+    },
+    {
+      title: 'CSS className',
+      description: 'React uses className instead of the HTML class attribute.',
+      example: 'className="card"',
+    },
+    {
+      title: 'Props',
+      description: 'Props pass data from a parent component to a child component.',
+      example: 'title="Component"',
+    },
+    {
+      title: 'Events',
+      description: 'Events let the user interact with your app.',
+      example: 'onClick={handleClick}',
+    },
+    {
+      title: 'State',
+      description: 'State stores data that can change while the app is running.',
+      example: 'const [count, setCount] = useState(0)',
+    },
+  ]
+
+  return (
+    <main className="app">
+      <PageHeader learnerName={learnerName} currentBranch={currentBranch} />
+
+      <section className="card">
+        <div className="section-heading">
+          <p className="eyebrow">Core Ideas</p>
+          <h2>What You Are Learning</h2>
           <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+            Each card below is created from an array with <code>.map()</code>. The card
+            receives its text through props.
           </p>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+        <div className="concept-grid">
+          {coreBasics.map((concept) => (
+            <ConceptCard
+              key={concept.title}
+              title={concept.title}
+              description={concept.description}
+              example={concept.example}
+            />
+          ))}
         </div>
       </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      <PracticeButton />
+      <CounterApp />
+    </main>
   )
 }
 
