@@ -1,16 +1,48 @@
-# React + Vite
+# Learn React App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is a beginner React + Vite project for learning React step by step.
 
-Currently, two official plugins are available:
+## Current branch: 04 Rendering Data
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+JavaScript Basics, React Setup, and React Core Basics are complete. This branch focuses on rendering arrays and sharing data between components.
 
-## React Compiler
+## Branch 04 focus
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Showing a list using `.map()`
+- Adding a unique `key` to list items
+- Using conditional rendering
+- Showing and hiding content
+- Building reusable components
+- Passing functions as props
+- Lifting state up
 
-## Expanding the ESLint configuration
+## Start the project
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+```
+
+Then open the local URL Vite shows in your terminal.
+
+## Files to study first
+
+- `src/App.jsx` - contains list rendering, keys, conditional rendering, function props, and lifted state
+- `src/App.css` - component styles for this lesson
+- `src/index.css` - global styles and CSS variables
+- `src/main.jsx` - starts React and renders the app
+- `LEARNING_CHECKLIST.md` - branch checklist and practice tasks
+
+## Git branch
+
+This lesson is on:
+
+```bash
+git checkout 04-rendering-data
+```
+
+If the branch does not exist in your local folder yet, create it with:
+
+```bash
+git checkout -b 04-rendering-data
+```
