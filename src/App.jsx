@@ -1,121 +1,111 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
+import { products } from './data/products'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  // let, const, variables
+  const learnerName = 'React Learner'
+  const goal = 'Build a strong JavaScript foundation before learning React.'
+
+  // useState: React remembers this value and updates the UI when it changes.
+  const [showAffordableOnly, setShowAffordableOnly] = useState(false)
+  const [message, setMessage] = useState('Click the button to practice async/await.')
+
+  // arrays + objects
+  const checklist = [
+    'Understand let, const, and variables',
+    'Understand functions',
+    'Understand arrow functions',
+    'Understand arrays',
+    'Practice .map()',
+    'Practice .filter()',
+    'Understand objects',
+    'Understand destructuring',
+    'Understand import/export',
+    'Understand async/await basics',
+  ]
+
+  // function
+  function formatPrice(price) {
+    return `$${price}`
+  }
+
+  // arrow function + filter
+  const visibleProducts = showAffordableOnly
+    ? products.filter((product) => product.price < 100)
+    : products
+
+  // async/await basics
+  async function handleAsyncPractice() {
+    setMessage('Loading...')
+
+    await new Promise((resolve) => {
+      setTimeout(resolve, 700)
+    })
+
+    setMessage('Done! async/await lets you wait for slower work like API requests.')
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <main className="app">
+      <section className="hero-card">
+        <p className="eyebrow">Branch 01</p>
+        <h1>JavaScript Basics for React</h1>
+        <p className="intro">
+          Hi {learnerName}. {goal}
+        </p>
+      </section>
+
+      <section className="grid">
+        <div className="card">
+          <h2>Checklist</h2>
+          <ul className="checklist">
+            {checklist.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </div>
-        <div>
-          <h1>Get started</h1>
+
+        <div className="card">
+          <h2>Product Practice</h2>
           <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+            This section practices import/export, arrays, objects, .map(), .filter(),
+            destructuring, functions, and conditional rendering.
           </p>
+
+          <button
+            type="button"
+            className="button"
+            onClick={() => setShowAffordableOnly(!showAffordableOnly)}
+          >
+            {showAffordableOnly ? 'Show all products' : 'Show products under $100'}
+          </button>
+
+          <div className="products">
+            {visibleProducts.map(({ id, name, category, price, inStock }) => (
+              <article className="product" key={id}>
+                <div>
+                  <h3>{name}</h3>
+                  <p>{category}</p>
+                </div>
+                <div className="product-meta">
+                  <strong>{formatPrice(price)}</strong>
+                  <span>{inStock ? 'In stock' : 'Out of stock'}</span>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
+      </section>
+
+      <section className="card async-card">
+        <h2>Async/Await Practice</h2>
+        <p>{message}</p>
+        <button type="button" className="button secondary" onClick={handleAsyncPractice}>
+          Run async example
         </button>
       </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    </main>
   )
 }
 
