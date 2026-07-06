@@ -1,16 +1,43 @@
-# React + Vite
+# Learn React App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is a beginner React + Vite project for learning React step by step.
 
-Currently, two official plugins are available:
+## Current branch: 02 React Setup
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+JavaScript Basics is complete. This branch focuses on setting up and understanding the React project structure.
 
-## React Compiler
+## Branch 02 focus
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Installing Node.js
+- Creating a React app with Vite
+- Running the development server
+- Opening the app in the browser
+- Understanding the `src` folder
+- Understanding `src/App.jsx`
+- Understanding `src/main.jsx`
 
-## Expanding the ESLint configuration
+## Start the project
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+```
+
+Then open the local URL Vite shows in your terminal.
+
+## Files to study first
+
+- `index.html` - contains the `<div id="root"></div>` element
+- `src/main.jsx` - starts React and renders the app
+- `src/App.jsx` - main app component
+- `src/App.css` - styles for the main app component
+- `src/index.css` - global styles
+- `LEARNING_CHECKLIST.md` - setup checklist and practice tasks
+
+## Git branch
+
+This setup lesson is on:
+
+```bash
+git checkout 02-react-setup
+```
