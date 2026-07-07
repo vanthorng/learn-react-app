@@ -8,6 +8,8 @@ import Products from './pages/Products'
 import Todos from './pages/Todos'
 import Users from './pages/Users'
 import Weather from './pages/Weather'
+import Deploy from './pages/Deploy'
+import NotFound from './pages/NotFound'
 
 const router = createBrowserRouter([
   {
@@ -21,6 +23,8 @@ const router = createBrowserRouter([
       { path: 'weather', element: <Weather /> },
       { path: 'movies', element: <Movies /> },
       { path: 'users', element: <Users /> },
+      { path: 'deploy', element: <Deploy /> },
+      { path: '*', element: <NotFound /> },
     ],
   },
 ])

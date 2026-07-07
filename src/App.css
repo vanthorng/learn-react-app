@@ -1,7 +1,7 @@
 .app-shell {
-  width: min(1120px, calc(100% - 32px));
+  width: min(1180px, calc(100% - 32px));
   margin: 0 auto;
-  padding: 40px 0;
+  padding: 32px 0 56px;
   text-align: left;
 }
 
@@ -10,19 +10,23 @@
 .card,
 .stat-card,
 .result-card {
-  background: var(--card-bg);
+  background: color-mix(in srgb, var(--card-bg) 94%, transparent);
   border: 1px solid var(--border);
-  border-radius: 24px;
+  border-radius: 28px;
   box-shadow: var(--shadow);
 }
 
 .site-header {
+  position: sticky;
+  top: 16px;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 24px;
+  padding: 18px;
   margin-bottom: 24px;
+  backdrop-filter: blur(18px);
 }
 
 .site-header h2,
@@ -34,7 +38,8 @@
 
 .nav-links,
 .inline-form,
-.card-header {
+.card-header,
+.button-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -44,37 +49,41 @@
 .nav-links a {
   border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 10px 14px;
+  padding: 9px 13px;
   color: var(--text-h);
   background: var(--surface-muted);
+  font-size: 14px;
   font-weight: 800;
   text-decoration: none;
+  transition: transform 160ms ease, background 160ms ease;
 }
 
 .nav-links a:hover,
 .nav-links a.active {
   color: var(--button-text);
   background: var(--accent);
+  transform: translateY(-1px);
 }
 
 .page-header,
 .card {
-  padding: 28px;
+  padding: clamp(22px, 4vw, 36px);
   margin-bottom: 24px;
 }
 
 .page-header {
-  padding: 44px;
+  padding: clamp(32px, 7vw, 64px);
+  background: radial-gradient(circle at top right, var(--hero-glow), transparent 34%), var(--card-bg);
 }
 
 .page-header p:last-child {
   max-width: 780px;
-  font-size: 20px;
+  font-size: clamp(18px, 2vw, 21px);
 }
 
 .eyebrow {
   color: var(--accent);
-  font-weight: 800;
+  font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.16em;
   margin: 0 0 10px;
@@ -83,20 +92,27 @@
 .page-header p,
 .card p,
 .stat-card span,
-.empty-state {
+.empty-state,
+.status-text {
   color: var(--muted);
 }
 
 .topic-list,
 .stats-grid,
 .project-grid,
-.result-grid {
+.result-grid,
+.mini-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
-.topic-list {
+.two-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.topic-list,
+.item-list {
   padding: 0;
   margin: 0;
   list-style: none;
@@ -104,20 +120,27 @@
 
 .topic-list li,
 .item-list li,
-.result-card {
+.result-card,
+.mini-card {
   border: 1px solid var(--border);
   border-radius: 18px;
   background: var(--surface-muted);
 }
 
 .topic-list li,
-.result-card {
+.result-card,
+.mini-card {
   padding: 16px;
+}
+
+.launch-list li {
+  font-weight: 800;
 }
 
 .stats-grid,
 .project-grid,
-.result-grid {
+.result-grid,
+.mini-grid {
   margin-bottom: 24px;
 }
 
@@ -130,17 +153,21 @@
 .stat-card strong,
 .big-number {
   color: var(--accent);
-  font-size: 44px;
+  font-size: clamp(36px, 6vw, 52px);
   line-height: 1;
 }
 
 .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 0;
   border-radius: 999px;
   padding: 10px 16px;
   color: var(--button-text);
   background: var(--accent);
-  font-weight: 800;
+  font-weight: 900;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -160,12 +187,17 @@ input {
   font: inherit;
 }
 
+input:focus,
+.button:focus-visible,
+a:focus-visible {
+  outline: 4px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
 .item-list {
   display: grid;
   gap: 10px;
-  padding: 0;
-  margin: 18px 0 0;
-  list-style: none;
+  margin-top: 18px;
 }
 
 .item-list li {
@@ -174,6 +206,10 @@ input {
   justify-content: space-between;
   gap: 12px;
   padding: 12px;
+}
+
+.compact-list li {
+  align-items: flex-start;
 }
 
 pre {
@@ -185,8 +221,14 @@ pre {
   font-weight: 700;
 }
 
+.error-text {
+  color: var(--danger);
+  font-weight: 800;
+}
+
 @media (max-width: 900px) {
   .site-header {
+    position: static;
     align-items: flex-start;
     flex-direction: column;
   }
@@ -194,7 +236,31 @@ pre {
   .topic-list,
   .stats-grid,
   .project-grid,
-  .result-grid {
+  .result-grid,
+  .mini-grid,
+  .two-columns {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    width: min(100% - 20px, 1180px);
+    padding-top: 10px;
+  }
+
+  .nav-links a,
+  .button {
+    width: 100%;
+  }
+
+  .inline-form input,
+  .inline-form .button {
+    width: 100%;
+  }
+
+  .item-list li {
+    align-items: stretch;
+    flex-direction: column;
   }
 }

@@ -1,31 +1,39 @@
-# Branch 10: Capstone Project
+# Learn React App — 11 Polish and Deploy
 
-This branch contains a complete React capstone app called **StudyHub**.
+This branch polishes the capstone project and prepares it for deployment.
 
 ## What you practice
 
-- React Router pages
-- Layout and navigation
-- Reusable components
-- Props vs state
-- Controlled forms
-- Todo app behavior
-- Product list rendering
-- Movie search with empty state
-- Weather app UI
-- API fetching with `useEffect`
-- Loading and error states
-- Clean folder organization
+- Improving UI spacing and consistency
+- Making layouts responsive
+- Cleaning reusable components
+- Adding accessible focus states
+- Running production build commands
+- Preparing React Router apps for Netlify and Vercel
 
-## Run the project
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Build the project
+## Check before deploy
 
 ```bash
+npm run lint
 npm run build
+npm run preview
 ```
+
+## Deploy settings
+
+Use these settings on Netlify, Vercel, or another static host:
+
+- Build command: `npm run build`
+- Output folder: `dist`
+
+This project includes:
+
+- `public/_redirects` for Netlify React Router fallback
+- `vercel.json` for Vercel React Router fallback

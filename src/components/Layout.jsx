@@ -8,6 +8,7 @@ const navLinks = [
   { path: '/weather', label: 'Weather' },
   { path: '/movies', label: 'Movies' },
   { path: '/users', label: 'Users API' },
+  { path: '/deploy', label: 'Deploy' },
 ]
 
 function Layout() {
@@ -15,8 +16,8 @@ function Layout() {
     <div className="app-shell">
       <header className="site-header">
         <div>
-          <p className="eyebrow">Branch 10</p>
-          <h2>Capstone Project</h2>
+          <p className="eyebrow">Branch 11</p>
+          <h2>Polish & Deploy</h2>
         </div>
 
         <nav className="nav-links" aria-label="Main navigation">

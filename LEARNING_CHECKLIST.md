@@ -1,17 +1,14 @@
 # React Learning Checklist
 
-## 10. Capstone Project
+## 11. Polish and Deploy
 
-- [x] Build one complete React app
-- [x] Combine forms, API fetching, routing, and reusable components
-- [x] Add loading state
-- [x] Add error state
-- [x] Add empty state
-- [x] Create dashboard page
-- [x] Create todo page
-- [x] Create product list page
-- [x] Create weather practice page
-- [x] Create movie search page
-- [x] Create users API page
-- [x] Organize files into folders
-- [x] Prepare deploy-ready build
+- [x] Improve UI spacing, cards, navigation, and hover states
+- [x] Add responsive design for tablet and mobile
+- [x] Clean reusable UI components
+- [x] Add accessible focus styles
+- [x] Add a deploy checklist page
+- [x] Add production build commands
+- [x] Add Netlify SPA fallback with `public/_redirects`
+- [x] Add Vercel SPA fallback with `vercel.json`
+- [x] Build for production
+- [x] Prepare deploy-ready code
