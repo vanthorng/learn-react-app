@@ -1,44 +1,31 @@
-# Learn React App
+# Branch 10: Capstone Project
 
-Current branch: `09-final-skills`
+This branch contains a complete React capstone app called **StudyHub**.
 
-This branch combines earlier React lessons into small practice projects.
+## What you practice
 
-## Practice apps included
+- React Router pages
+- Layout and navigation
+- Reusable components
+- Props vs state
+- Controlled forms
+- Todo app behavior
+- Product list rendering
+- Movie search with empty state
+- Weather app UI
+- API fetching with `useEffect`
+- Loading and error states
+- Clean folder organization
 
-- Counter app
-- Todo app
-- Profile card app
-- Product list app
-- Weather app using Open-Meteo
-- Movie/search app using TVMaze
-- Dashboard app
-
-## Run locally
+## Run the project
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Useful commands
+## Build the project
 
 ```bash
-git checkout 07-routing-and-real-apps
-git checkout -b 09-final-skills
-git add .
-git commit -m "Add practice projects lesson"
+npm run build
 ```
-
-
-## Branch 09: Final Skills
-
-This branch reviews the most important React ideas from the full learning path:
-
-- Props vs state
-- Component reuse
-- Controlled forms
-- API fetching with `useEffect`
-- Basic routing with React Router
-
-Open `/final-skills` in the app to review the examples.

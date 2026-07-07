@@ -1,12 +1,13 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import './App.css'
 import Layout from './components/Layout'
-import About from './pages/About'
 import Dashboard from './pages/Dashboard'
 import Home from './pages/Home'
-import Projects from './pages/Projects'
-import PracticeProjects from './pages/PracticeProjects'
-import FinalSkills from './pages/FinalSkills'
+import Movies from './pages/Movies'
+import Products from './pages/Products'
+import Todos from './pages/Todos'
+import Users from './pages/Users'
+import Weather from './pages/Weather'
 
 const router = createBrowserRouter([
   {
@@ -15,10 +16,11 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <Home /> },
       { path: 'dashboard', element: <Dashboard /> },
-      { path: 'projects', element: <Projects /> },
-      { path: 'practice', element: <PracticeProjects /> },
-      { path: 'final-skills', element: <FinalSkills /> },
-      { path: 'about', element: <About /> },
+      { path: 'todos', element: <Todos /> },
+      { path: 'products', element: <Products /> },
+      { path: 'weather', element: <Weather /> },
+      { path: 'movies', element: <Movies /> },
+      { path: 'users', element: <Users /> },
     ],
   },
 ])

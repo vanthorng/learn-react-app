@@ -1,21 +1,23 @@
 import PageHeader from '../components/PageHeader'
-import TopicList from '../components/TopicList'
-import { routingTopics } from '../data/dashboardData'
+import Card from '../components/ui/Card'
 
 function Home() {
   return (
     <>
-      <PageHeader eyebrow="React Router" title="Build a Multi-Page React App">
-        This branch teaches routing, layouts, navigation, pages, folders, and reusable components.
+      <PageHeader eyebrow="Full React Practice" title="StudyHub Capstone App">
+        A complete mini app that combines routing, forms, state, reusable components, API fetching, search, and clean folders.
       </PageHeader>
 
-      <section className="card">
-        <div className="section-heading">
-          <h2>What You Are Practicing</h2>
-          <p>Each item below maps to one routing skill you should understand before moving on.</p>
-        </div>
-        <TopicList topics={routingTopics} />
-      </section>
+      <Card title="What this capstone reviews">
+        <ul className="topic-list">
+          <li>Props vs state</li>
+          <li>Controlled forms</li>
+          <li>Reusable UI components</li>
+          <li>API fetching with useEffect</li>
+          <li>Loading, error, and empty states</li>
+          <li>Multiple routed pages</li>
+        </ul>
+      </Card>
     </>
   )
 }

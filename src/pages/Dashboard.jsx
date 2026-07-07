@@ -1,32 +1,31 @@
 import PageHeader from '../components/PageHeader'
-import StatCard from '../components/StatCard'
-import { activities, stats } from '../data/dashboardData'
+import Card from '../components/ui/Card'
+import { dashboardStats } from '../data/capstoneData'
 
 function Dashboard() {
   return (
     <>
-      <PageHeader eyebrow="Dashboard" title="Simple Dashboard">
-        This page shows how a real app can combine reusable cards, shared data, and a route-based layout.
+      <PageHeader eyebrow="Dashboard App" title="Project Dashboard">
+        This page uses reusable stat cards and shared layout patterns.
       </PageHeader>
 
-      <section className="stats-grid">
-        {stats.map((stat) => (
-          <StatCard key={stat.id} label={stat.label} value={stat.value} />
+      <div className="stats-grid">
+        {dashboardStats.map((stat) => (
+          <article className="stat-card" key={stat.label}>
+            <strong>{stat.value}</strong>
+            <span>{stat.label}</span>
+          </article>
         ))}
-      </section>
+      </div>
 
-      <section className="card">
-        <div className="section-heading">
-          <h2>Recent Activity</h2>
-          <p>These list items are rendered from an array, just like data in real apps.</p>
-        </div>
-
-        <ul className="activity-list">
-          {activities.map((activity) => (
-            <li key={activity}>{activity}</li>
-          ))}
-        </ul>
-      </section>
+      <Card title="Folder structure practice">
+        <pre>{`src/
+  components/
+  components/ui/
+  data/
+  pages/
+  App.jsx`}</pre>
+      </Card>
     </>
   )
 }
