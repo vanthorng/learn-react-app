@@ -1,16 +1,48 @@
-# React + Vite
+# Learn React App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is a beginner React + Vite project for learning React step by step.
 
-Currently, two official plugins are available:
+## Current branch: 05 Forms
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+JavaScript Basics, React Setup, React Core Basics, and Rendering Data are complete. This branch focuses on React forms and a small todo app.
 
-## React Compiler
+## Branch 05 focus
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Creating an input field
+- Storing input value in state
+- Handling form submit
+- Clearing input after submit
+- Building a todo form
+- Adding items to a todo list
+- Deleting todo items
 
-## Expanding the ESLint configuration
+## Start the project
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+```
+
+Then open the local URL Vite shows in your terminal.
+
+## Files to study first
+
+- `src/App.jsx` - contains the controlled input, submit handler, todo state, add function, and delete function
+- `src/App.css` - component styles for this lesson
+- `src/index.css` - global styles and CSS variables
+- `src/main.jsx` - starts React and renders the app
+- `LEARNING_CHECKLIST.md` - branch checklist and practice tasks
+
+## Git branch
+
+This lesson is on:
+
+```bash
+git checkout 05-forms
+```
+
+If the branch does not exist in your local folder yet, create it with:
+
+```bash
+git checkout -b 05-forms
+```
